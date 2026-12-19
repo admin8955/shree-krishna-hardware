@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supplier Payment</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 18px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Supplier Payment</h2>
+
+    <p><b>Invoice:</b> {{ purchase.invoice_number }}</p>
+    <p><b>Supplier:</b> {{ purchase.supplier.name }}</p>
+    <p><b>Total:</b> ₹{{ purchase.total_amount }}</p>
+    <p><b>Already Paid:</b> ₹{{ purchase.paid_amount }}</p>
+    <p><b>Outstanding:</b> ₹{{ due_amount }}</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Payment</button>
+    </form>
+
+    <br>
+    <a href="{% url 'purchase_list' %}">Back to Purchases</a>
+
+</div>
+</body>
+</html>

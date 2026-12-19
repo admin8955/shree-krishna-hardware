@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Supplier</title>
+</head>
+<body>
+    <h2>Add New Supplier</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>Name: <input name="name" required></p>
+        <p>Mobile: <input name="mobile" required></p>
+        <p>City: <input name="city" required></p>
+        <p>GSTIN: <input name="gstin"></p>
+        <p>Address: <textarea name="address"></textarea></p>
+
+        <button type="submit">Save Supplier</button>
+    </form>
+
+    <a href="{% url 'supplier_list' %}">View Suppliers</a>
+</body>
+</html>

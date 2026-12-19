@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Payment</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f4f6;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #172554;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 18px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Customer Payment</h2>
+
+    <p><b>Invoice:</b> {{ sale.invoice_number }}</p>
+    <p><b>Total:</b> ₹{{ sale.total_amount }}</p>
+    <p><b>Already Paid:</b> ₹{{ sale.paid_amount }}</p>
+    <p><b>Outstanding:</b> ₹{{ due_amount }}</p>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Payment</button>
+    </form>
+
+    <br>
+    <a href="{% url 'sale_list' %}">Back to Sales</a>
+
+</div>
+</body>
+</html>

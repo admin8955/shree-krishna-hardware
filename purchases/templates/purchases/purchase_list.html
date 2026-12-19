@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Purchase History</title>
+</head>
+<body>
+
+<h1>Purchase Management</h1>
+
+<a href="{% url 'add_purchase' %}">+ Add New Purchase</a>
+
+<table border="1" cellpadding="10" style="margin-top:20px;">
+
+    <tr>
+        <th>Invoice Number</th>
+        <th>Supplier</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Paid</th>
+        <th>Due</th>
+        <th>Products</th>
+    </tr>
+
+    {% for purchase in purchases %}
+
+    <tr>
+        <td>{{ purchase.invoice_number }}</td>
+        <td>{{ purchase.supplier.name }}</td>
+        <td>{{ purchase.purchase_date }}</td>
+        <td>₹{{ purchase.total_amount }}</td>
+        <td>₹{{ purchase.paid_amount }}</td>
+        <td>₹{{ purchase.due_amount }}</td>
+
+        <td>
+            {% for item in purchase.items.all %}
+                {{ item.product.name }} ({{ item.quantity }})<br>
+            {% endfor %}
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">No purchases recorded yet.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
+<a href="{% url 'add_purchase_payment' purchase.id %}">
+    Record Payment
+</a>

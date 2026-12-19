@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Reports</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .filter {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        .card h3 {
+            color: #64748b;
+        }
+
+        .card h2 {
+            color: #172554;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Business Reports</h1>
+
+<div class="filter">
+
+    <form method="GET">
+
+        <label>From:</label>
+        <input type="date" name="start_date"
+               value="{{ start_date }}">
+
+        <label>To:</label>
+        <input type="date" name="end_date"
+               value="{{ end_date }}">
+
+        <button type="submit">Generate Report</button>
+
+    </form>
+
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Sales</h3>
+        <h2>₹{{ total_sales }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Purchases</h3>
+        <h2>₹{{ total_purchases }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Customer Collections</h3>
+        <h2>₹{{ total_received }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Supplier Payments</h3>
+        <h2>₹{{ total_paid }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Customer Outstanding</h3>
+        <h2>₹{{ customer_due }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Supplier Outstanding</h3>
+        <h2>₹{{ supplier_due }}</h2>
+    </div>
+
+</div>
+
+</body>
+</html>

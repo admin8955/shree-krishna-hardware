@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supplier Management</title>
+</head>
+<body>
+    <h1>Supplier Management</h1>
+
+    <a href="{% url 'add_supplier' %}">+ Add Supplier</a>
+
+    <form method="GET">
+        <input name="search" placeholder="Search supplier..."
+               value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>City</th>
+            <th>GSTIN</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for supplier in suppliers %}
+        <tr>
+            <td>{{ supplier.name }}</td>
+            <td>{{ supplier.mobile }}</td>
+            <td>{{ supplier.city }}</td>
+            <td>{{ supplier.gstin }}</td>
+            <td>
+                <a href="{% url 'edit_supplier' supplier.id %}">Edit</a>
+                |
+                <a href="{% url 'delete_supplier' supplier.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No suppliers found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

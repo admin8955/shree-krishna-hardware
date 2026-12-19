@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Purchase</title>
+</head>
+<body>
+
+<h1>New Purchase</h1>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h3>Supplier Details</h3>
+    {{ form.as_p }}
+
+    <h3>Products</h3>
+
+    {{ formset.management_form }}
+
+    {% for item_form in formset %}
+        <div style="border:1px solid #ccc;padding:15px;margin:10px 0;">
+            {{ item_form.as_p }}
+        </div>
+    {% endfor %}
+
+    <button type="submit">Save Purchase</button>
+
+</form>
+
+<p>
+    <a href="{% url 'purchase_list' %}">View Purchases</a>
+</p>
+
+</body>
+</html>

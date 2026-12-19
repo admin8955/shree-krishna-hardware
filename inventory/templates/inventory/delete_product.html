@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Product</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            text-align: center;
+            padding: 60px 15px;
+        }
+
+        .box {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        h2 { color: #dc2626; }
+
+        button, a {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            margin: 8px;
+        }
+
+        button { background: #dc2626; }
+        a { background: #64748b; }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Delete Product?</h2>
+
+    <p>Are you sure you want to delete:</p>
+
+    <h3>{{ product.name }}</h3>
+
+    <p>This action cannot be undone.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="{% url 'product_list' %}">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

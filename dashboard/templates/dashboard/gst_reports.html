@@ -1,0 +1,266 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Reports | Shree Krishna Hardware</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .filter-box, .report-box {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        input[type="date"] {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin: 8px 10px 8px 0;
+        }
+
+        button, .button {
+            display: inline-block;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .excel {
+            background: #15803d;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            margin: 0 0 12px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>GST Reports</h1>
+        <p>Shree Krishna Hardware & Electricals</p>
+        <p>Sales and GST summary</p>
+    </div>
+
+    <div class="filter-box">
+        <h2>Filter Report</h2>
+
+        <form method="GET">
+            <label>From Date:</label>
+            <input type="date" name="start_date"
+                   value="{{ start_date|date:'Y-m-d' }}">
+
+            <label>To Date:</label>
+            <input type="date" name="end_date"
+                   value="{{ end_date|date:'Y-m-d' }}">
+
+            <button type="submit">Apply Filter</button>
+
+            <a href="{% url 'gst_reports' %}" class="button">
+                Reset
+            </a>
+        </form>
+
+        <a class="button excel"
+           href="{% url 'export_gst_excel' %}?start_date={{ start_date|date:'Y-m-d' }}&end_date={{ end_date|date:'Y-m-d' }}">
+            Download Excel
+        </a>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <p>₹{{ total_sales|default:0|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Subtotal</h3>
+            <p>₹{{ subtotal|default:0|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Discount</h3>
+            <p>₹{{ total_discount|default:0|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3>CGST</h3>
+            <p>₹{{ total_cgst|default:0|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3>SGST</h3>
+            <p>₹{{ total_sgst|default:0|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3>IGST</h3>
+            <p>₹{{ total_igst|default:0|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total GST</h3>
+            <p>₹{{ total_gst|default:0|floatformat:2 }}</p>
+        </div>
+
+    </div>
+
+    <div class="report-box">
+        <h2>Invoice Details</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Subtotal</th>
+                        <th>Discount</th>
+                        <th>CGST</th>
+                        <th>SGST</th>
+                        <th>IGST</th>
+                        <th>Total GST</th>
+                        <th>Grand Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale.invoice_number }}</td>
+                        <td>{{ sale.sale_date|date:"d-m-Y" }}</td>
+                        <td>{{ sale.customer.name }}</td>
+                        <td>₹{{ sale.subtotal|floatformat:2 }}</td>
+                        <td>₹{{ sale.discount|floatformat:2 }}</td>
+                        <td>₹{{ sale.cgst_amount|floatformat:2 }}</td>
+                        <td>₹{{ sale.sgst_amount|floatformat:2 }}</td>
+                        <td>₹{{ sale.igst_amount|floatformat:2 }}</td>
+                        <td>₹{{ sale.gst_amount|floatformat:2 }}</td>
+                        <td>₹{{ sale.total_amount|floatformat:2 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="10" class="empty">
+                            No sales records found for this period.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="/" class="button">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+```

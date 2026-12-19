@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+        }
+
+        .btn {
+            padding: 9px 14px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .delete {
+            background: #dc2626;
+        }
+
+        input {
+            padding: 10px;
+            width: 230px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Management</h1>
+
+    <a class="btn" href="{% url 'add_customer' %}">
+        + Add Customer
+    </a>
+
+    <form method="GET" style="margin-top:20px;">
+        <input type="text"
+               name="search"
+               placeholder="Search customer..."
+               value="{{ search }}">
+
+        <button type="submit">Search</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>City</th>
+            <th>Customer Type</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for customer in customers %}
+        <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.mobile }}</td>
+            <td>{{ customer.city }}</td>
+            <td>{{ customer.customer_type }}</td>
+
+            <td>
+                <a class="btn"
+                   href="{% url 'edit_customer' customer.id %}">
+                    Edit
+                </a>
+
+                <a class="btn delete"
+                   href="{% url 'delete_customer' customer.id %}">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5">No customers found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
+<a href="{% url 'customer_statement' customer.id %}">
+    View Statement
+</a>

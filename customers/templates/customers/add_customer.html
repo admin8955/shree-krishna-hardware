@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Customer | Shree Krishna Hardware</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0000000c;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            background: #16a34a;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .required {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Shree Krishna Hardware & Electricals</h1>
+    <p>Customer Management</p>
+</header>
+
+<div class="container">
+
+    <h2>Add New Customer</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Customer Name <span class="required">*</span></label>
+        <input type="text" name="name" placeholder="Enter customer name" required>
+
+        <label>Mobile Number <span class="required">*</span></label>
+        <input type="tel" name="mobile" placeholder="Enter mobile number"
+               maxlength="15" required>
+
+        <label>City <span class="required">*</span></label>
+        <input type="text" name="city" placeholder="Enter city" required>
+
+        <button type="submit">Save Customer</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Supplier</title>
+</head>
+<body>
+    <h2>Edit Supplier</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>Name:
+            <input name="name" value="{{ supplier.name }}" required>
+        </p>
+
+        <p>Mobile:
+            <input name="mobile" value="{{ supplier.mobile }}" required>
+        </p>
+
+        <p>City:
+            <input name="city" value="{{ supplier.city }}" required>
+        </p>
+
+        <p>GSTIN:
+            <input name="gstin" value="{{ supplier.gstin }}">
+        </p>
+
+        <p>Address:
+            <textarea name="address">{{ supplier.address }}</textarea>
+        </p>
+
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>
